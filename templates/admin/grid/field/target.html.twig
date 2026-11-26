@@ -1,0 +1,6 @@
+{# The commented content: a link to it while it is public. #}
+{% if data.targetUrl %}
+    <a href="{{ data.targetUrl }}" target="_blank" rel="noopener">{{ data.targetTitle }}</a>
+{% else %}
+    {{ data.targetTitle }}
+{% endif %}

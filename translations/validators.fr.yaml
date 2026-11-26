@@ -1,0 +1,6 @@
+comment:
+    form:
+        name_blank: Indiquez votre prénom.
+        body_blank: Écrivez votre commentaire.
+        too_many: "Plusieurs commentaires viennent d'être envoyés depuis votre connexion. Réessayez dans quelques minutes."
+        closed: Les commentaires sont fermés sur cette page.

@@ -1,0 +1,56 @@
+comment:
+    ui:
+        comments: Comments
+        comment: comment
+        edit_comment: Moderate the comment
+        comment_settings: Comment settings
+        edit_comment_settings: Comment settings
+    menu:
+        root: Comments
+        comments: Comments
+        settings: Settings
+    comment:
+        index: Comments
+        author_name: Name
+        body: Comment
+        posted_at: Written on
+        target: On
+        target_gone: "(deleted %kind%)"
+        reasons: Held because
+        reasons_help: "What the spam checks found on arrival. Empty: nothing."
+        status: Status
+        status_pending: Pending
+        status_approved: Published
+        status_spam: Spam
+        thread_closed: Close comments on this content
+        thread_closed_help: "No new comment on this content; those already published stay."
+        moderate: Moderate
+        approve: Publish
+        hold: Hold
+        mark_as_spam: Spam
+    reason:
+        links: "{1}one link|]1,Inf[%count% links"
+        banned_word: "banned word \"%word%\""
+        suspicious: doubtful submission
+    settings:
+        index: Comment settings
+        moderation: Moderation
+        moderation_manual: "I approve each comment before it shows"
+        moderation_automatic: "Shown at once, unless it looks like spam"
+        moderation_help: "Either way, a suspicious comment (too many links, a banned word, a doubtful submission) goes to spam."
+        open_kinds: Contents open to comments
+        open_kinds_help: "Untick a kind to remove the form everywhere; published comments stay."
+        max_links: Links allowed per comment
+        max_links_help: "Beyond that, the comment goes to spam. Empty: no limit."
+        banned_words: Banned words
+        banned_words_help: "One word or phrase per line. Accents and case do not matter. A comment containing one goes to spam."
+    form:
+        name: Your first name
+        body: Your comment
+        publish: Publish
+    notification:
+        subject: New comment on the site
+        pending: A visitor left a comment, waiting for your approval in the back office.
+        pending_with_link: "A visitor left a comment, waiting for your approval: %url%"
+        published: A visitor left a comment, published at once.
+        published_with_link: "A visitor left a comment, published at once: %url%"

@@ -1,0 +1,56 @@
+comment:
+    ui:
+        comments: Commentaires
+        comment: commentaire
+        edit_comment: Modérer le commentaire
+        comment_settings: Réglages des commentaires
+        edit_comment_settings: Réglages des commentaires
+    menu:
+        root: Commentaires
+        comments: Commentaires
+        settings: Réglages
+    comment:
+        index: Commentaires
+        author_name: Nom
+        body: Commentaire
+        posted_at: Écrit le
+        target: Sur
+        target_gone: "(%kind% supprimé·e)"
+        reasons: Retenu parce que
+        reasons_help: "Ce qu'ont relevé les contrôles anti-spam à l'arrivée. Vide : rien."
+        status: État
+        status_pending: En attente
+        status_approved: Publié
+        status_spam: Indésirable
+        thread_closed: Fermer les commentaires de ce contenu
+        thread_closed_help: "Plus de nouveau commentaire sur ce contenu ; ceux déjà publiés restent affichés."
+        moderate: Modérer
+        approve: Publier
+        hold: Mettre en attente
+        mark_as_spam: Indésirable
+    reason:
+        links: "{1}un lien|]1,Inf[%count% liens"
+        banned_word: "mot interdit « %word% »"
+        suspicious: envoi douteux
+    settings:
+        index: Réglages des commentaires
+        moderation: Modération
+        moderation_manual: "Je valide chaque commentaire avant publication"
+        moderation_automatic: "Publication immédiate, sauf ce qui ressemble à du spam"
+        moderation_help: "Dans les deux cas, un commentaire suspect (trop de liens, mot interdit, envoi douteux) part en indésirables."
+        open_kinds: Contenus ouverts aux commentaires
+        open_kinds_help: "Décochez un type pour retirer le formulaire partout ; les commentaires déjà publiés restent affichés."
+        max_links: Liens autorisés par commentaire
+        max_links_help: "Au-delà, le commentaire part en indésirables. Vide : pas de limite."
+        banned_words: Mots interdits
+        banned_words_help: "Un mot ou une expression par ligne. Accents et majuscules ne comptent pas. Un commentaire qui en contient part en indésirables."
+    form:
+        name: Votre prénom
+        body: Votre commentaire
+        publish: Publier
+    notification:
+        subject: Nouveau commentaire sur le site
+        pending: Un visiteur a laissé un commentaire, en attente de votre validation dans le back-office.
+        pending_with_link: "Un visiteur a laissé un commentaire, en attente de votre validation : %url%"
+        published: Un visiteur a laissé un commentaire, publié directement.
+        published_with_link: "Un visiteur a laissé un commentaire, publié directement : %url%"

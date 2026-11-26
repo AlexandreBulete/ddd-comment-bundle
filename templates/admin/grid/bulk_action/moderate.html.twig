@@ -1,0 +1,16 @@
+{# A bulk moderation button: posts the ticked ids (Sylius' bulk script adds
+   them on submit) with the decision, then comes back to the list as filtered. #}
+{% import '@SyliusBootstrapAdminUi/shared/helper/button.html.twig' as button %}
+<form action="{{ path('comment_admin_comment_moderate') }}" method="post" class="d-inline" data-bulk-delete="index">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token('comment_moderate') }}">
+    <input type="hidden" name="decision" value="{{ action.options.decision }}">
+    <input type="hidden" name="back" value="{{ app.request.requestUri }}">
+    {{ button.default({
+        text: action.label|trans,
+        icon: action.icon,
+        class: action.options.class|default(null),
+        type: 'submit',
+        disabled: true,
+        attr: 'data-check-all-action=index',
+    }) }}
+</form>

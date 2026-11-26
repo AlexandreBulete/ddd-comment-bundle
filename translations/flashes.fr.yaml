@@ -1,0 +1,5 @@
+comment:
+    moderated:
+        approve: "{0}Aucun commentaire publié.|{1}Un commentaire publié.|]1,Inf[%count% commentaires publiés."
+        hold: "{0}Aucun commentaire mis en attente.|{1}Un commentaire mis en attente.|]1,Inf[%count% commentaires mis en attente."
+        spam: "{0}Aucun commentaire classé indésirable.|{1}Un commentaire classé indésirable.|]1,Inf[%count% commentaires classés indésirables."

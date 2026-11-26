@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping
+                  https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="AlexandreBulete\DddCommentBundle\Domain\Model\CommentSettings" table="comment_settings">
+        <!-- "key" is a reserved word in MySQL. -->
+        <id name="key" type="string" column="settings_key" length="30"/>
+        <field name="moderation" type="string" length="20" enum-type="AlexandreBulete\DddCommentBundle\Domain\ValueObject\ModerationMode"/>
+        <field name="openKinds" type="json" column="open_kinds"/>
+        <field name="maxLinks" type="integer" column="max_links" nullable="true"/>
+        <field name="bannedWords" type="json" column="banned_words"/>
+        <field name="updatedAt" type="datetime_immutable" column="updated_at" nullable="true"/>
+    </entity>
+</doctrine-mapping>

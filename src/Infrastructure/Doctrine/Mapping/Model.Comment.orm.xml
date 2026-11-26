@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping
+                  https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="AlexandreBulete\DddCommentBundle\Domain\Model\Comment" table="comment">
+        <indexes>
+            <!-- The comments shown under a content; the moderation queue. -->
+            <index name="idx_comment_target" columns="target_kind,target_reference,status"/>
+            <index name="idx_comment_status" columns="status,posted_at"/>
+        </indexes>
+        <id name="id" type="comment_id"/>
+        <embedded name="target" class="AlexandreBulete\DddCommentBundle\Domain\ValueObject\CommentTarget" column-prefix="target_"/>
+        <field name="authorName" type="string" column="author_name" length="60"/>
+        <field name="body" type="text"/>
+        <field name="status" type="string" length="20" enum-type="AlexandreBulete\DddCommentBundle\Domain\ValueObject\CommentStatus"/>
+        <field name="reasons" type="json"/>
+        <field name="postedAt" type="datetime_immutable" column="posted_at"/>
+        <field name="moderatedAt" type="datetime_immutable" column="moderated_at" nullable="true"/>
+    </entity>
+</doctrine-mapping>

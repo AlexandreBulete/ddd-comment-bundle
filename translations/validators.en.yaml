@@ -1,0 +1,6 @@
+comment:
+    form:
+        name_blank: Give your first name.
+        body_blank: Write your comment.
+        too_many: "Several comments were just sent from your connection. Try again in a few minutes."
+        closed: Comments are closed on this page.
