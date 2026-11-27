@@ -11,10 +11,10 @@ use AlexandreBulete\DddSyliusBundle\Admin\Menu\MenuContributorInterface;
 use Knp\Menu\ItemInterface;
 use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
-use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
- * "Comments": the moderation queue, with how many wait, and the settings.
+ * "Comments": the moderation queue, with how many wait as a badge, and the
+ * settings.
  */
 #[AutoconfigureTag('app.menu_contributor', ['priority' => 14])]
 final readonly class CommentMenuContributor implements MenuContributorInterface
@@ -22,7 +22,6 @@ final readonly class CommentMenuContributor implements MenuContributorInterface
     public function __construct(
         private AuthorizationCheckerInterface $authorization,
         private QueryBusInterface $queryBus,
-        private TranslatorInterface $translator,
     ) {}
 
     public function contribute(ItemInterface $menu): void
@@ -40,10 +39,9 @@ final readonly class CommentMenuContributor implements MenuContributorInterface
         if ($comments) {
             /** @var int $pending */
             $pending = $this->queryBus->ask(new CountPendingCommentsQuery());
-            $label = $this->translator->trans('comment.menu.comments');
             $root->addChild('comment_comments', ['route' => 'comment_admin_comment_index'])
-                ->setLabel($pending > 0 ? sprintf('%s (%d)', $label, $pending) : $label)
-                ->setExtra('translation_domain', false);
+                ->setLabel('comment.menu.comments')
+                ->setExtra('badge', $pending);
         }
         if ($settings) {
             $root->addChild('comment_settings', ['route' => 'comment_admin_comment_settings_update', 'routeParameters' => ['id' => CommentSettings::KEY]])
