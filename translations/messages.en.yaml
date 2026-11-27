@@ -1,4 +1,9 @@
 comment:
+    section:
+        comment: "The comment"
+        moderation: "Moderation"
+        spam: "Anti-spam"
+        kinds: "Open on"
     card:
         title: "Comments"
         open: "Open"

@@ -1,4 +1,9 @@
 comment:
+    section:
+        comment: "Le commentaire"
+        moderation: "Modération"
+        spam: "Anti-spam"
+        kinds: "Ouverts sur"
     card:
         title: "Commentaires"
         open: "Ouverts"

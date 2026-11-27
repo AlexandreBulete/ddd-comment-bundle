@@ -54,7 +54,7 @@ class CommentGrid extends AbstractGrid implements ResourceAwareGridInterface
             ->addField(StringField::create('authorName')->setLabel('comment.comment.author_name'))
             ->addField(StringField::create('excerpt')->setLabel('comment.comment.body'))
             ->addField(TwigField::create('targetTitle', '@DddComment/admin/grid/field/target.html.twig')->setLabel('comment.comment.target')->setPath('.'))
-            ->addField(StringField::create('statusLabel')->setLabel('comment.comment.status')->setPath('statusLabel'))
+            ->addField(TwigField::create('status', '@DddSylius/admin/grid/field/status.html.twig')->setLabel('comment.comment.status')->setPath('adminStatus'))
             ->addField(StringField::create('reasons')->setLabel('comment.comment.reasons'))
             ->addActionGroup(ItemActionGroup::create(UpdateAction::create()->setLabel('comment.comment.moderate'), DeleteAction::create()))
             ->addActionGroup(BulkActionGroup::create(

@@ -11,6 +11,8 @@ use AlexandreBulete\DddCommentBundle\Infrastructure\Sylius\State\Processor\Updat
 use AlexandreBulete\DddCommentBundle\Infrastructure\Sylius\State\Provider\CommentBulkItemsProvider;
 use AlexandreBulete\DddCommentBundle\Infrastructure\Sylius\State\Provider\CommentItemProvider;
 use AlexandreBulete\DddCommentBundle\Infrastructure\Symfony\Form\Admin\CommentType;
+use AlexandreBulete\DddSyliusBundle\Admin\View\AdminRecordInterface;
+use AlexandreBulete\DddSyliusBundle\Admin\View\StatusBadge;
 use Sylius\Resource\Metadata\AsResource;
 use Sylius\Resource\Metadata\BulkDelete;
 use Sylius\Resource\Metadata\Delete;
@@ -37,7 +39,7 @@ use Symfony\Component\Uid\AbstractUid;
         new Index(grid: CommentGrid::class),
     ],
 )]
-final class CommentResource implements ResourceInterface
+final class CommentResource implements ResourceInterface, AdminRecordInterface
 {
     public function __construct(
         public ?AbstractUid $id = null,
@@ -60,5 +62,24 @@ final class CommentResource implements ResourceInterface
     public function getId(): ?AbstractUid
     {
         return $this->id;
+    }
+
+    public function adminLabel(): ?string
+    {
+        return $this->authorName;
+    }
+
+    public function adminStatus(): StatusBadge
+    {
+        return new StatusBadge($this->statusLabel ?? 'comment.comment.status_' . $this->status->value, match ($this->status) {
+            CommentStatus::Approved => StatusBadge::SUCCESS,
+            CommentStatus::Spam => StatusBadge::DANGER,
+            default => StatusBadge::WARNING,
+        });
+    }
+
+    public function adminPublicUrl(): ?string
+    {
+        return $this->targetUrl;
     }
 }

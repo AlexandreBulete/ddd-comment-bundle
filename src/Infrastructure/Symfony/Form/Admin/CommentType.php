@@ -24,17 +24,20 @@ final class CommentType extends AbstractType
         $readOnly = ['disabled' => true, 'required' => false];
 
         $builder
-            ->add('targetTitle', TextType::class, ['label' => 'comment.comment.target'] + $readOnly)
-            ->add('authorName', TextType::class, ['label' => 'comment.comment.author_name'] + $readOnly)
-            ->add('body', TextareaType::class, ['label' => 'comment.comment.body', 'attr' => ['rows' => 8]] + $readOnly)
-            ->add('reasons', TextType::class, ['label' => 'comment.comment.reasons', 'help' => 'comment.comment.reasons_help'] + $readOnly)
+            ->add('targetTitle', TextType::class, ['section' => 'comment', 'label' => 'comment.comment.target'] + $readOnly)
+            ->add('authorName', TextType::class, ['section' => 'comment', 'label' => 'comment.comment.author_name'] + $readOnly)
+            ->add('body', TextareaType::class, ['section' => 'comment', 'label' => 'comment.comment.body', 'attr' => ['rows' => 8]] + $readOnly)
+            ->add('reasons', TextType::class, ['section' => 'moderation', 'label' => 'comment.comment.reasons', 'help' => 'comment.comment.reasons_help'] + $readOnly)
             ->add('status', EnumType::class, [
+                'section' => 'moderation',
                 'class' => CommentStatus::class,
                 'label' => 'comment.comment.status',
                 'choice_label' => static fn (CommentStatus $status): string => 'comment.comment.status_' . $status->value,
                 'expanded' => true,
             ])
             ->add('threadClosed', CheckboxType::class, [
+                'section' => 'moderation',
+                'switch' => true,
                 'label' => 'comment.comment.thread_closed',
                 'help' => 'comment.comment.thread_closed_help',
                 'required' => false,
@@ -43,6 +46,12 @@ final class CommentType extends AbstractType
 
     public function configureOptions(OptionsResolver $resolver): void
     {
-        $resolver->setDefaults(['data_class' => CommentResource::class]);
+        $resolver->setDefaults([
+            'data_class' => CommentResource::class,
+            'sections' => [
+                'comment' => ['label' => 'comment.section.comment'],
+                'moderation' => ['label' => 'comment.section.moderation', 'column' => 'side'],
+            ],
+        ]);
     }
 }
