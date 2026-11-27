@@ -57,6 +57,29 @@ final class CommentThreadsTest extends TestCase
     }
 
     #[Test]
+    public function a_content_counts_its_comments_by_status_and_the_queue_filters_on_it(): void
+    {
+        $review = new CommentTarget('review', 'a');
+        $this->post($review, 'One', CommentStatus::Approved, '2026-11-20 10:00');
+        $this->post($review, 'Two', CommentStatus::Approved, '2026-11-20 11:00');
+        $this->post($review, 'Waiting', CommentStatus::Pending, '2026-11-20 12:00');
+        $this->post(new CommentTarget('review', 'b'), 'Elsewhere', CommentStatus::Pending, '2026-11-20 09:00');
+        $this->em->clear();
+
+        $counts = $this->comments->countByStatusFor($review);
+        ksort($counts);
+        self::assertSame(['approved' => 2, 'pending' => 1], $counts);
+        self::assertSame([], $this->comments->countByStatusFor(new CommentTarget('post', 'a')));
+
+        $names = [];
+        foreach ($this->comments->filter(['target.kind' => 'review', 'target.reference' => 'a']) as $comment) {
+            $names[] = $comment->authorName;
+        }
+        sort($names);
+        self::assertSame(['One', 'Two', 'Waiting'], $names);
+    }
+
+    #[Test]
     public function the_queue_filters_by_status(): void
     {
         $review = new CommentTarget('review', 'a');

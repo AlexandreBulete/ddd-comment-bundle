@@ -103,6 +103,11 @@ rescue.
 - **Comment settings**: moderation mode, open kinds, links allowed, banned
   words.
 - On a comment's screen: close its content's comments.
+- On a content's own screen, for the forms listed in `comment.forms`: a
+  **Comments** card (side column, with `ddd-sylius-bundle`'s sections) —
+  open or closed, how many, how many to moderate, and a link to the queue
+  filtered on that content. Shown to `comment.read`, switchable by
+  `comment.moderate`.
 
 ## Being told
 
@@ -118,6 +123,8 @@ comment:
         min_seconds: 3         # faster than this after display: a robot
         max_age: 86400         # an older form is a replay
         rate_limit: { limit: 5, interval: '15 minutes' }
+    forms:                     # back-office forms that get a comments card
+        App\Library\Infrastructure\Form\BookType: review  # form type => kind
     admin:
         enabled: true          # false for a headless deployment
         grid_limits: [20, 50, 100]

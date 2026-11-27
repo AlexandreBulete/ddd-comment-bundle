@@ -1,4 +1,12 @@
 comment:
+    card:
+        title: "Commentaires"
+        open: "Ouverts"
+        kind_off: "Les commentaires sont coupés pour ce type de contenu, dans les réglages des commentaires."
+        none: "Aucun commentaire."
+        count: '{1} 1 commentaire|]1,Inf[ %count% commentaires'
+        pending: '{1} dont 1 à modérer|]1,Inf[ dont %count% à modérer'
+        see: "Voir"
     ui:
         comments: Commentaires
         comment: commentaire

@@ -1,4 +1,12 @@
 comment:
+    card:
+        title: "Comments"
+        open: "Open"
+        kind_off: "Comments are off for this kind of content, in the comment settings."
+        none: "No comments."
+        count: '{1} 1 comment|]1,Inf[ %count% comments'
+        pending: '{1} 1 to moderate|]1,Inf[ %count% to moderate'
+        see: "See them"
     ui:
         comments: Comments
         comment: comment

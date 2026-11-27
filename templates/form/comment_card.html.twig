@@ -1,0 +1,23 @@
+{#
+ # A content's comments card: open or closed, how many, and the way to them.
+ #}
+{% block comment_card_widget %}
+    {% set summary = form.vars.summary %}
+    {{ form_row(form.open) }}
+    {% if not summary.takesAny %}
+        <div class="form-text text-warning mt-n2 mb-3">{{ 'comment.card.kind_off'|trans }}</div>
+    {% endif %}
+    <div class="d-flex align-items-center justify-content-between gap-2">
+        <span class="text-secondary">
+            {%- if summary.total == 0 -%}
+                {{ 'comment.card.none'|trans }}
+            {%- else -%}
+                {{ 'comment.card.count'|trans({'%count%': summary.total}) }}
+                {%- if summary.pending > 0 %}, <strong class="text-body">{{ 'comment.card.pending'|trans({'%count%': summary.pending}) }}</strong>{% endif -%}
+            {%- endif -%}
+        </span>
+        {% if summary.total > 0 and form.vars.list_url %}
+            <a href="{{ form.vars.list_url }}" class="text-nowrap">{{ 'comment.card.see'|trans }}</a>
+        {% endif %}
+    </div>
+{% endblock %}

@@ -26,4 +26,11 @@ interface CommentRepositoryInterface extends RepositoryInterface
     public function approvedFor(CommentTarget $target): array;
 
     public function countWithStatus(CommentStatus $status): int;
+
+    /**
+     * How many comments a content has, by status (missing: none).
+     *
+     * @return array<string, int> status value => count
+     */
+    public function countByStatusFor(CommentTarget $target): array;
 }

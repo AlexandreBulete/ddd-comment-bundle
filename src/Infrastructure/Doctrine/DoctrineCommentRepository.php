@@ -70,6 +70,29 @@ final class DoctrineCommentRepository extends DoctrineRepository implements Comm
         return $comments;
     }
 
+    public function countByStatusFor(CommentTarget $target): array
+    {
+        /** @var list<array{status: CommentStatus|string, total: int|string}> $rows */
+        $rows = $this->em->createQueryBuilder()
+            ->select('c.status AS status', 'COUNT(c.id) AS total')
+            ->from(Comment::class, 'c')
+            ->where('c.target.kind = :kind')
+            ->andWhere('c.target.reference = :reference')
+            ->setParameter('kind', $target->kind)
+            ->setParameter('reference', $target->reference)
+            ->groupBy('c.status')
+            ->getQuery()
+            ->getArrayResult();
+
+        $counts = [];
+        foreach ($rows as $row) {
+            $status = $row['status'] instanceof CommentStatus ? $row['status']->value : $row['status'];
+            $counts[$status] = (int) $row['total'];
+        }
+
+        return $counts;
+    }
+
     public function countWithStatus(CommentStatus $status): int
     {
         $count = $this->em->createQueryBuilder()

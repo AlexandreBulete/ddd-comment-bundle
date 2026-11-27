@@ -27,6 +27,7 @@ use Symfony\Component\HttpKernel\Bundle\AbstractBundle;
  * @phpstan-type CommentConfig array{
  *     spam: array{min_seconds: int, max_age: int, rate_limit: array{limit: int, interval: string}},
  *     admin: array{enabled: bool, grid_limits: list<int>},
+ *     forms: array<class-string, string>,
  * }
  */
 final class DddCommentBundle extends AbstractBundle
@@ -60,6 +61,11 @@ final class DddCommentBundle extends AbstractBundle
                         ->end()
                     ->end()
                 ->end()
+                ->arrayNode('forms')
+                    ->info('Back-office forms that get a comments card: form type => kind of content.')
+                    ->useAttributeAsKey('type')
+                    ->scalarPrototype()->end()
+                ->end()
                 ->arrayNode('admin')
                     ->addDefaultsIfNotSet()
                     ->children()
@@ -85,7 +91,8 @@ final class DddCommentBundle extends AbstractBundle
         $container->parameters()
             ->set('comment.spam.min_seconds', $config['spam']['min_seconds'])
             ->set('comment.spam.max_age', $config['spam']['max_age'])
-            ->set('comment.admin.grid_limits', $config['admin']['grid_limits']);
+            ->set('comment.admin.grid_limits', $config['admin']['grid_limits'])
+            ->set('comment.forms', $config['forms']);
 
         $container->import($this->getPath() . '/config/services.php');
 
@@ -167,6 +174,7 @@ final class DddCommentBundle extends AbstractBundle
             $builder->prependExtensionConfig('sylius_resource', [
                 'mapping' => ['paths' => [$this->getPath() . '/src/Infrastructure/Sylius/Resource']],
             ]);
+            $builder->prependExtensionConfig('twig', ['form_themes' => ['@DddComment/form/comment_card.html.twig']]);
             $builder->prependExtensionConfig('sylius_grid', [
                 'templates' => ['bulk_action' => [
                     Infrastructure\Symfony\Controller\ModerateCommentsAction::BULK_ACTION_TYPE => '@DddComment/admin/grid/bulk_action/moderate.html.twig',
